@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synexa Solutions | Recruitment Assessment Portal</title>
+  <link rel="icon" type="image/png" href="https://www.synexasolutions.in/favicon-96x96.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('synexa_portal_theme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Company Publication & Animated AI Robot Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="brand-tile-layer"></div>
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+
+    <!-- Repeated Synexa Branding Ticker (Top & Bottom Ambient Strips) -->
+    <div class="brand-marquee brand-marquee-top">
+      <div class="brand-marquee-track">
+        <span>SYNEXA SOLUTIONS</span><span>&bull;</span>
+        <span>SYNEXASOLUTIONS.IN</span><span>&bull;</span>
+        <span>WEBSITES</span><span>&bull;</span>
+        <span>AI CHATBOTS</span><span>&bull;</span>
+        <span>AUTOMATION</span><span>&bull;</span>
+        <span>CRM &amp; ERP</span><span>&bull;</span>
+        <span>SYNEXA SOLUTIONS</span><span>&bull;</span>
+        <span>SYNEXASOLUTIONS.IN</span><span>&bull;</span>
+        <span>WEBSITES</span><span>&bull;</span>
+        <span>AI CHATBOTS</span><span>&bull;</span>
+        <span>AUTOMATION</span><span>&bull;</span>
+        <span>CRM &amp; ERP</span><span>&bull;</span>
+      </div>
+    </div>
+
+    <div class="ambient-watermark">
+      <div class="ambient-watermark-title">SYNEXA SOLUTIONS</div>
+      <div class="ambient-watermark-sub">synexasolutions.in &bull; AI Automation &amp; Web Engineering</div>
+    </div>
+
+    <!-- Animated Synexa AI Robot Stage -->
+    <div class="robot-stage">
+      <div class="hud-ring hud-ring-outer"></div>
+      <div class="hud-ring hud-ring-inner"></div>
+      <div class="robot-frame">
+        <img src="assets/synexa-robot.jpg" alt="" class="robot-img" />
+        <div class="robot-visor-glow"></div>
+        <div class="robot-scan-beam"></div>
+      </div>
+      <div class="neural-sparks">
+        <span class="spark spark-1"></span>
+        <span class="spark spark-2"></span>
+        <span class="spark spark-3"></span>
+        <span class="spark spark-4"></span>
+        <span class="spark spark-5"></span>
+      </div>
+      <div class="robot-status-badge">
+        <span class="status-dot"></span>
+        <span>SYNEXA AI CORE &bull; ONLINE</span>
+      </div>
+      <div class="robot-chips">
+        <span class="robot-chip chip-primary">Synexa</span>
+        <span class="robot-chip chip-1">Websites</span>
+        <span class="robot-chip chip-2">AI Chatbots</span>
+        <span class="robot-chip chip-3">Automation</span>
+        <span class="robot-chip chip-4">CRM &amp; ERP</span>
+      </div>
+    </div>
+
+    <div class="brand-marquee brand-marquee-bottom">
+      <div class="brand-marquee-track reverse">
+        <span>POWERED BY SYNEXA SOLUTIONS</span><span>&bull;</span>
+        <span>HTTPS://WWW.SYNEXASOLUTIONS.IN/</span><span>&bull;</span>
+        <span>WEBSITE DEVELOPMENT</span><span>&bull;</span>
+        <span>WORKFLOW AUTOMATION</span><span>&bull;</span>
+        <span>AI INTEGRATION</span><span>&bull;</span>
+        <span>POWERED BY SYNEXA SOLUTIONS</span><span>&bull;</span>
+        <span>HTTPS://WWW.SYNEXASOLUTIONS.IN/</span><span>&bull;</span>
+        <span>WEBSITE DEVELOPMENT</span><span>&bull;</span>
+        <span>WORKFLOW AUTOMATION</span><span>&bull;</span>
+        <span>AI INTEGRATION</span><span>&bull;</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-logo-wrap" aria-hidden="true">
+        <img
+          src="https://www.synexasolutions.in/favicon-96x96.png"
+          alt="Synexa Solutions"
+          class="brand-logo-img"
+          onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');"
+        />
+        <span class="brand-logo-fallback hidden">S</span>
+      </div>
+      <div>
+        <div id="brand-title" class="brand-title">Synexa Solutions | Recruitment Assessment</div>
+        <div class="brand-subtitle">
+          <span id="connection-badge" class="badge badge-demo">Demo Mode</span>
+          <span id="candidate-header-info" class="muted hidden"></span>
+        </div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a
+        id="company-site-link"
+        href="https://www.synexasolutions.in/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="site-pill-link"
+      >
+        synexasolutions.in &#8599;
+      </a>
+      <div id="exam-timer-pill" class="timer-pill hidden" title="Remaining Time">
+        <span class="timer-label">Time Left</span>
+        <span id="timer-display" class="timer-value">60:00</span>
+      </div>
+      <div id="proctor-pill" class="proctor-pill hidden" title="Proctoring Warnings">
+        <span>Warnings:</span>
+        <strong id="violation-count">0 / 3</strong>
+      </div>
+      <button
+        id="theme-toggle-btn"
+        class="btn btn-outline btn-sm theme-toggle-btn"
+        type="button"
+        aria-label="Switch light or dark theme"
+        title="Switch Light / Dark Theme"
+      >
+        <span id="theme-toggle-icon" aria-hidden="true">&#9728;</span>
+        <span id="theme-toggle-label">Light</span>
+      </button>
+      <button id="nav-admin-btn" class="btn btn-ghost btn-sm" type="button">
+        Admin Portal
+      </button>
+      <button id="nav-candidate-btn" class="btn btn-ghost btn-sm hidden" type="button">
+        Candidate Portal
+      </button>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- VIEW 1: CANDIDATE LOGIN -->
+    <section id="view-login" class="view-section">
+      <div class="hero-banner">
+        <div>
+          <div class="hero-kicker">Official Recruitment Assessment • Synexa Solutions</div>
+          <h2 class="hero-title">Technical, Logical Aptitude &amp; Workplace Mindset Evaluation</h2>
+          <p class="hero-sub">
+            Published by <a href="https://www.synexasolutions.in/" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;font-weight:600;text-decoration:none;">Synexa Solutions</a> — Website Development, AI Automation &amp; Workflow Solutions.
+          </p>
+        </div>
+        <a
+          href="https://www.synexasolutions.in/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline btn-sm"
+        >
+          Visit Company Website &#8599;
+        </a>
+      </div>
+      <div class="auth-grid">
+        <div class="card auth-card">
+          <div class="card-header">
+            <span class="pill-tag">Shortlisted Candidates</span>
+            <h1>Candidate Verification</h1>
+            <p class="muted">
+              Enter your full name, registered email, and phone number to start the assessment.
+            </p>
+          </div>
+          <form id="login-form" class="form-stack">
+            <div class="form-group">
+              <label for="login-name">Full Name</label>
+              <input
+                id="login-name"
+                type="text"
+                required
+                placeholder="e.g. Chaitanya Bharat Khandagale"
+                autocomplete="name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="login-email">Registered Email</label>
+              <input
+                id="login-email"
+                type="email"
+                required
+                placeholder="you@example.com"
+                autocomplete="email"
+              />
+            </div>
+            <div class="form-group">
+              <label for="login-phone">Phone Number</label>
+              <input
+                id="login-phone"
+                type="tel"
+                required
+                placeholder="10-digit mobile number"
+                autocomplete="tel"
+              />
+            </div>
+            <div id="login-error" class="alert alert-danger hidden"></div>
+            <button id="login-submit-btn" class="btn btn-primary btn-block" type="submit">
+              Verify & Continue
+            </button>
+          </form>
+
+          <div id="demo-hint-box" class="demo-hint hidden">
+            <strong>Local Demo Mode Active:</strong> All 40 shortlisted candidates and
+            all 40 PDF MCQs (+2.5 correct / &minus;0.5 wrong / 60 mins) are pre-loaded.
+            Test with Email <code>chaitanyakhandagale15@gmail.com</code> and Phone
+            <code>9579952699</code> (or open <em>Admin Portal</em> with passcode
+            <code>synexa-admin-2026</code>).
+          </div>
+        </div>
+
+        <div class="card info-card">
+          <h2>Assessment Guidelines</h2>
+          <ul class="checklist">
+            <li>There are <strong>40 MCQs</strong> across Sections A–H (Total Marks: 100, Passing: 70).</li>
+            <li>Marking scheme: <strong>+2.5</strong> for correct, <strong>&minus;0.5</strong> for incorrect, <strong>0</strong> for unanswered.</li>
+            <li>Duration is <strong>60 minutes</strong>; do not switch tabs or exit fullscreen.</li>
+            <li>Use <em>Clear Choice</em> if you want to leave a question unanswered and avoid negative marking.</li>
+          </ul>
+          <div class="meta-box">
+            <div>
+              <span class="meta-label">Duration</span>
+              <strong id="overview-duration">60 mins</strong>
+            </div>
+            <div>
+              <span class="meta-label">Questions</span>
+              <strong id="overview-questions">—</strong>
+            </div>
+            <div>
+              <span class="meta-label">Total Marks</span>
+              <strong id="overview-marks">—</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: INSTRUCTIONS & PRE-CHECK -->
+    <section id="view-instructions" class="view-section hidden">
+      <div class="card instructions-card">
+        <div class="card-header">
+          <span class="pill-tag">Verified Candidate</span>
+          <h1 id="inst-welcome">Welcome!</h1>
+          <p class="muted" id="inst-candidate-meta"></p>
+        </div>
+
+        <div class="instructions-body">
+          <h3>Before You Begin</h3>
+          <p id="inst-custom-text" class="instructions-text"></p>
+          <div class="rules-grid">
+            <div class="rule-item">
+              <span class="rule-title">Countdown Timer</span>
+              <span id="inst-duration" class="rule-value">45 Minutes</span>
+            </div>
+            <div class="rule-item">
+              <span class="rule-title">Total Questions</span>
+              <span id="inst-qcount" class="rule-value">—</span>
+            </div>
+            <div class="rule-item">
+              <span class="rule-title">Tab-Switch Limit</span>
+              <span id="inst-maxtab" class="rule-value">3 Warnings</span>
+            </div>
+            <div class="rule-item">
+              <span class="rule-title">Fullscreen Mode</span>
+              <span id="inst-fullscreen" class="rule-value">Required</span>
+            </div>
+          </div>
+
+          <label class="consent-box">
+            <input id="agree-checkbox" type="checkbox" />
+            <span>
+              I confirm that I am the shortlisted candidate named above and will complete
+              this assessment independently without switching tabs or using external help.
+            </span>
+          </label>
+        </div>
+
+        <div class="card-actions">
+          <button id="back-to-login-btn" class="btn btn-outline" type="button">
+            Switch Account
+          </button>
+          <button id="start-exam-btn" class="btn btn-primary" type="button" disabled>
+            Enter Fullscreen & Start Assessment
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ACTIVE EXAM -->
+    <section id="view-exam" class="view-section hidden">
+      <div class="exam-layout">
+        <!-- Question Stage -->
+        <div class="card question-stage no-select">
+          <div class="question-topbar">
+            <div class="question-meta">
+              <span id="q-number-badge" class="pill-tag">Question 1 of 5</span>
+              <span id="q-section-badge" class="badge badge-neutral">Section</span>
+              <span id="q-marks-badge" class="badge badge-neutral">1 Mark</span>
+            </div>
+            <button id="mark-review-btn" class="btn btn-outline btn-sm" type="button">
+              Mark for Review
+            </button>
+          </div>
+
+          <div id="q-text" class="question-text">Loading question...</div>
+
+          <div id="q-options" class="options-list" role="radiogroup" aria-label="Answer options">
+            <!-- Options injected dynamically -->
+          </div>
+
+          <div class="question-footer">
+            <div class="footer-left">
+              <button id="prev-q-btn" class="btn btn-outline" type="button">
+                Previous
+              </button>
+              <button id="clear-q-btn" class="btn btn-ghost" type="button">
+                Clear Choice
+              </button>
+            </div>
+            <div class="footer-right">
+              <button id="next-q-btn" class="btn btn-primary" type="button">
+                Save & Next
+              </button>
+              <button id="open-submit-modal-btn" class="btn btn-success" type="button">
+                Finish & Submit
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar Palette -->
+        <aside class="card palette-panel">
+          <h3>Question Palette</h3>
+          <div class="palette-legend">
+            <span><i class="dot dot-current"></i> Current</span>
+            <span><i class="dot dot-answered"></i> Answered</span>
+            <span><i class="dot dot-review"></i> Review</span>
+            <span><i class="dot dot-unanswered"></i> Unanswered</span>
+          </div>
+          <div id="question-palette" class="palette-grid"></div>
+          <div class="palette-summary">
+            <div>Answered: <strong id="sum-answered">0</strong></div>
+            <div>Marked: <strong id="sum-review">0</strong></div>
+            <div>Remaining: <strong id="sum-remaining">0</strong></div>
+          </div>
+          <div class="sidebar-brand-chip">
+            <span class="status-dot"></span>
+            <span>Synexa Solutions &bull; Official Assessment</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 4: SUBMITTED CONFIRMATION -->
+    <section id="view-submitted" class="view-section hidden">
+      <div class="card submitted-card">
+        <div class="success-icon" aria-hidden="true">&#10003;</div>
+        <span class="pill-tag" style="margin-bottom:8px;">Synexa Solutions &bull; synexasolutions.in</span>
+        <h1>Assessment Submitted</h1>
+        <p id="submitted-message" class="muted">
+          Thank you! Your responses have been recorded.
+        </p>
+
+        <div id="submitted-details" class="submitted-details"></div>
+
+        <div id="submitted-score-box" class="score-box hidden">
+          <div class="score-big">
+            <span id="res-score">0</span> / <span id="res-total">100</span>
+          </div>
+          <div id="res-percentage" class="score-pct">0%</div>
+          <div id="res-status" class="badge">PASS</div>
+          <div id="res-counts" class="small muted" style="margin-top:8px;"></div>
+          <div id="res-sections" class="section-scores-grid"></div>
+        </div>
+
+        <div class="card-actions center">
+          <button id="submitted-home-btn" class="btn btn-outline" type="button">
+            Return to Portal Home
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: ADMIN PORTAL -->
+    <section id="view-admin" class="view-section hidden">
+      <!-- Admin Login Gate -->
+      <div id="admin-login-box" class="card admin-auth-card">
+        <div class="card-header">
+          <span class="pill-tag">Restricted</span>
+          <h1>Admin Dashboard</h1>
+          <p class="muted">Enter your admin passcode to manage candidates, questions, and results.</p>
+        </div>
+        <form id="admin-login-form" class="form-stack">
+          <div class="form-group">
+            <label for="admin-passcode-input">Admin Passcode</label>
+            <input
+              id="admin-passcode-input"
+              type="password"
+              required
+              placeholder="Enter admin passcode"
+            />
+          </div>
+          <div id="admin-login-error" class="alert alert-danger hidden"></div>
+          <button class="btn btn-primary btn-block" type="submit">Unlock Admin Portal</button>
+        </form>
+        <div class="admin-setup-strip">
+          <p class="muted small">
+            Default passcode in template: <code>synexa-admin-2026</code>. Change it in Settings after setup.
+          </p>
+        </div>
+      </div>
+
+      <!-- Admin Workspace -->
+      <div id="admin-workspace" class="hidden">
+        <div class="admin-header-bar">
+          <div>
+            <h1>Admin Control Center</h1>
+            <p class="muted">Manage shortlisted candidates, MCQ bank, proctoring logs, and Apps Script connection.</p>
+          </div>
+          <div class="admin-header-actions">
+            <button id="admin-refresh-btn" class="btn btn-outline btn-sm" type="button">Refresh Data</button>
+            <button id="admin-logout-btn" class="btn btn-ghost btn-sm" type="button">Lock Admin</button>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="card kpi-card">
+            <span class="kpi-label">Shortlisted</span>
+            <strong id="kpi-total" class="kpi-value">0</strong>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">In Progress</span>
+            <strong id="kpi-started" class="kpi-value">0</strong>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">Submitted</span>
+            <strong id="kpi-submitted" class="kpi-value">0</strong>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">Average Score</span>
+            <strong id="kpi-avg" class="kpi-value">—</strong>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">Qualified Rate</span>
+            <strong id="kpi-passrate" class="kpi-value">—</strong>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">Flagged Warnings</span>
+            <strong id="kpi-flagged" class="kpi-value">0</strong>
+          </div>
+        </div>
+
+        <!-- Admin Tabs -->
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn active" data-tab="candidates" type="button">Candidates & Results</button>
+          <button class="tab-btn" data-tab="questions" type="button">Question Bank</button>
+          <button class="tab-btn" data-tab="settings" type="button">Exam Settings</button>
+          <button class="tab-btn" data-tab="connection" type="button">Apps Script Setup</button>
+        </div>
+
+        <!-- TAB: CANDIDATES -->
+        <div id="tab-candidates" class="tab-panel">
+          <div class="card">
+            <div class="panel-toolbar">
+              <div class="toolbar-left">
+                <input id="cand-search" type="search" placeholder="Search name, email, or ID..." />
+                <select id="cand-status-filter">
+                  <option value="ALL">All Statuses</option>
+                  <option value="Invited">Invited</option>
+                  <option value="Started">In Progress</option>
+                  <option value="Submitted">Submitted</option>
+                </select>
+              </div>
+              <div class="toolbar-right">
+                <button id="open-add-cands-btn" class="btn btn-primary btn-sm" type="button">+ Add Candidates</button>
+                <button id="send-invites-btn" class="btn btn-outline btn-sm" type="button">Send Invite Emails</button>
+                <button id="export-csv-btn" class="btn btn-outline btn-sm" type="button">Export Results CSV</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Candidate</th>
+                    <th>Status</th>
+                    <th>Score</th>
+                    <th>%</th>
+                    <th>Warnings</th>
+                    <th>Submitted</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="candidates-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: QUESTIONS -->
+        <div id="tab-questions" class="tab-panel hidden">
+          <div class="card">
+            <div class="panel-toolbar">
+              <div>
+                <h3 style="margin:0;">MCQ Question Bank (40 Questions • Sections A–H • 100 Marks)</h3>
+                <p class="muted small" style="margin:4px 0 0;">Loaded from <code>QUESTION_BANK</code> in <code>gas/Code.gs</code> (+2.5 correct / &minus;0.5 wrong).</p>
+              </div>
+            </div>
+            <div id="questions-admin-list" class="questions-admin-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB: SETTINGS -->
+        <div id="tab-settings" class="tab-panel hidden">
+          <div class="card">
+            <h3>Assessment Configuration</h3>
+            <form id="settings-form" class="settings-grid">
+              <div class="form-group">
+                <label for="set-title">Exam Title</label>
+                <input id="set-title" type="text" required />
+              </div>
+              <div class="form-group">
+                <label for="set-org">Organization Name</label>
+                <input id="set-org" type="text" required />
+              </div>
+              <div class="form-group">
+                <label for="set-duration">Duration (Minutes)</label>
+                <input id="set-duration" type="number" min="5" max="240" required />
+              </div>
+              <div class="form-group">
+                <label for="set-passmarks">Passing Marks (out of 100)</label>
+                <input id="set-passmarks" type="number" min="0" max="100" required />
+              </div>
+              <div class="form-group">
+                <label for="set-maxtab">Max Tab-Switch Warnings</label>
+                <input id="set-maxtab" type="number" min="1" max="20" required />
+              </div>
+              <div class="form-group checkbox-row" style="align-self:end;padding-bottom:8px;">
+                <label><input id="set-shortlist" type="checkbox" /> Enforce 40-student shortlist</label>
+              </div>
+              <div class="form-group span-2">
+                <label for="set-instructions">Candidate Instructions</label>
+                <textarea id="set-instructions" rows="3"></textarea>
+              </div>
+              <div class="form-group span-2 checkbox-row">
+                <label><input id="set-autosubmit" type="checkbox" /> Auto-submit on max warnings</label>
+                <label><input id="set-fullscreen" type="checkbox" /> Require fullscreen</label>
+                <label><input id="set-shuffle-q" type="checkbox" /> Shuffle questions</label>
+                <label><input id="set-shuffle-opt" type="checkbox" /> Shuffle options</label>
+                <label><input id="set-sendemail" type="checkbox" /> Send confirmation email</label>
+                <label><input id="set-showscore" type="checkbox" /> Show score to candidate</label>
+              </div>
+              <div class="form-group span-2">
+                <label for="set-newpass">Change Admin Passcode (optional)</label>
+                <input id="set-newpass" type="password" placeholder="Leave blank to keep current passcode" />
+              </div>
+              <div class="span-2">
+                <button class="btn btn-primary" type="submit">Save Settings</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB: APPS SCRIPT SETUP -->
+        <div id="tab-connection" class="tab-panel hidden">
+          <div class="card">
+            <h3>Google Apps Script Web App Connection</h3>
+            <p class="muted">
+              Paste your deployed Google Apps Script Web App URL (ending in <code>/exec</code>) to
+              switch from Local Demo Mode to live Google Sheets + MailApp.
+            </p>
+            <div class="form-stack" style="max-width:680px;">
+              <div class="form-group">
+                <label for="gas-url-input">Web App URL</label>
+                <input
+                  id="gas-url-input"
+                  type="url"
+                  placeholder="https://script.google.com/macros/s/.../exec"
+                />
+              </div>
+              <div class="btn-row">
+                <button id="save-gas-url-btn" class="btn btn-primary" type="button">
+                  Save & Test Connection
+                </button>
+                <button id="clear-gas-url-btn" class="btn btn-outline" type="button">
+                  Use Local Demo Mode
+                </button>
+              </div>
+              <div id="gas-status-box" class="alert hidden"></div>
+              <div id="sheet-link-box" class="hidden">
+                <a id="open-sheet-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  Open Linked Google Sheet
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="company-footer" class="company-footer">
+    <div class="company-footer-inner">
+      <div>
+        <strong>Synexa Solutions</strong> &bull; Website Development, AI Automation &amp; Workflow Solutions &bull; Pune, India
+      </div>
+      <div>
+        Official Website: <a href="https://www.synexasolutions.in/" target="_blank" rel="noopener noreferrer">https://www.synexasolutions.in/</a>
+        &nbsp;|&nbsp;
+        <a href="mailto:contact@synexasolutions.in">contact@synexasolutions.in</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: CONFIRM SUBMIT -->
+  <div id="submit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>Submit Assessment?</h3>
+      <p id="submit-modal-summary" class="muted"></p>
+      <div class="modal-actions">
+        <button id="cancel-submit-btn" class="btn btn-outline" type="button">Continue Test</button>
+        <button id="confirm-submit-btn" class="btn btn-success" type="button">Yes, Submit Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PROCTORING WARNING -->
+  <div id="proctor-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <span class="pill-tag pill-danger">Proctoring Warning</span>
+      <h3 id="proctor-modal-title">Tab Switch Detected</h3>
+      <p id="proctor-modal-body" class="muted"></p>
+      <div class="modal-actions">
+        <button id="proctor-ack-btn" class="btn btn-primary" type="button">
+          Return to Fullscreen & Continue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD CANDIDATES -->
+  <div id="add-cands-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-lg">
+      <h3>Add Shortlisted Candidates</h3>
+      <p class="muted small">
+        Paste one candidate per line as: <code>CandidateID, Full Name, Email, Phone</code>
+      </p>
+      <textarea
+        id="bulk-cands-textarea"
+        rows="8"
+        placeholder="SYN-041, Priya Sharma, priya@example.com, 9876543210"
+      ></textarea>
+      <div class="modal-actions">
+        <button id="close-add-cands-btn" class="btn btn-outline" type="button">Cancel</button>
+        <button id="save-bulk-cands-btn" class="btn btn-primary" type="button">Import Candidates</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT QUESTION -->
+  <div id="question-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-lg">
+      <h3 id="q-modal-title">Add MCQ Question</h3>
+      <form id="question-form" class="form-stack">
+        <input id="qf-id" type="hidden" />
+        <div class="settings-grid">
+          <div class="form-group">
+            <label for="qf-section">Section</label>
+            <input id="qf-section" type="text" required placeholder="e.g. JavaScript" />
+          </div>
+          <div class="form-group">
+            <label for="qf-marks">Marks</label>
+            <input id="qf-marks" type="number" min="1" max="20" value="1" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="qf-question">Question Text</label>
+          <textarea id="qf-question" rows="3" required></textarea>
+        </div>
+        <div class="settings-grid">
+          <div class="form-group">
+            <label for="qf-a">Option A</label>
+            <input id="qf-a" type="text" required />
+          </div>
+          <div class="form-group">
+            <label for="qf-b">Option B</label>
+            <input id="qf-b" type="text" required />
+          </div>
+          <div class="form-group">
+            <label for="qf-c">Option C</label>
+            <input id="qf-c" type="text" required />
+          </div>
+          <div class="form-group">
+            <label for="qf-d">Option D</label>
+            <input id="qf-d" type="text" required />
+          </div>
+        </div>
+        <div class="settings-grid">
+          <div class="form-group">
+            <label for="qf-correct">Correct Option</label>
+            <select id="qf-correct">
+              <option value="A">Option A</option>
+              <option value="B">Option B</option>
+              <option value="C">Option C</option>
+              <option value="D">Option D</option>
+            </select>
+          </div>
+          <div class="form-group checkbox-row" style="align-self:end;padding-bottom:8px;">
+            <label><input id="qf-active" type="checkbox" checked /> Active in Exam</label>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="close-q-modal-btn" class="btn btn-outline" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Question</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CANDIDATE SUBMISSION DETAILS -->
+  <div id="cand-detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-lg">
+      <h3 id="cd-title">Candidate Details</h3>
+      <div id="cd-body" class="cd-body"></div>
+      <div class="modal-actions">
+        <button id="cd-reset-btn" class="btn btn-danger hidden" type="button">Reset Student Attempt</button>
+        <button id="close-cd-btn" class="btn btn-primary" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/proctor.js"></script>
+  <script src="js/exam.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
