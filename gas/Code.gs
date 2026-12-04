@@ -244,8 +244,34 @@ function getResponseHeaders_() {
   ];
 }
 
+function getSpreadsheet_(createIfDenied) {
+  const active = SpreadsheetApp.getActiveSpreadsheet();
+  if (active) return active;
+
+  const props = PropertiesService.getScriptProperties();
+  const savedId = props.getProperty("SPREADSHEET_ID");
+  if (savedId) {
+    return SpreadsheetApp.openById(savedId);
+  }
+
+  try {
+    return SpreadsheetApp.openById(SPREADSHEET_ID);
+  } catch (err) {
+    if (!createIfDenied) {
+      throw new Error(
+        "Cannot access spreadsheet " + SPREADSHEET_ID +
+        ". Share it as Editor with this Google account, OR run setupSheet() once to auto-create a new sheet."
+      );
+    }
+    const created = SpreadsheetApp.create("Synexa Solutions Assessment DB");
+    props.setProperty("SPREADSHEET_ID", created.getId());
+    Logger.log("Created new spreadsheet in current account: " + created.getUrl());
+    return created;
+  }
+}
+
 function setupSheet() {
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const ss = getSpreadsheet_(true);
 
   let sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) sheet = ss.insertSheet(SHEET_NAME);
@@ -273,7 +299,8 @@ function setupSheet() {
     procSheet.setFrozenRows(1);
   }
 
-  return "Responses, Shortlisted (40 students), and ProctoringLogs sheets are ready.";
+  Logger.log("Setup complete! Spreadsheet URL: " + ss.getUrl());
+  return "Ready! Spreadsheet URL: " + ss.getUrl();
 }
 
 function getConfig_() {
@@ -299,7 +326,7 @@ function getConfig_() {
 }
 
 function getShortlist_() {
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const ss = getSpreadsheet_(false);
   const sheet = ss.getSheetByName(CANDIDATES_SHEET_NAME);
   if (!sheet || sheet.getLastRow() < 2) {
     return SHORTLISTED_CANDIDATES.map(r => ({
@@ -322,7 +349,7 @@ function getShortlist_() {
 }
 
 function hasAlreadySubmitted_(email) {
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const ss = getSpreadsheet_(false);
   const sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet || sheet.getLastRow() < 2) return null;
   const rows = sheet.getDataRange().getValues();
@@ -347,11 +374,12 @@ function hasAlreadySubmitted_(email) {
 
 function handleHealth_() {
   const cfg = getConfig_();
+  const ss = getSpreadsheet_(false);
   return {
     ok: true,
     status: "connected",
     examTitle: cfg.examTitle,
-    spreadsheetId: SPREADSHEET_ID,
+    spreadsheetId: ss.getId(),
     questionCount: QUESTION_BANK.length,
     timestamp: new Date().toISOString()
   };
@@ -484,7 +512,7 @@ function handleSubmitApi_(payload) {
   const cfg = getConfig_();
 
   try {
-    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    const ss = getSpreadsheet_(false);
     let procSheet = ss.getSheetByName(PROCTOR_SHEET_NAME);
     if (!procSheet) {
       procSheet = ss.insertSheet(PROCTOR_SHEET_NAME);
@@ -600,7 +628,7 @@ function submitAssessment(payload) {
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
-    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    const ss = getSpreadsheet_(false);
     let sheet = ss.getSheetByName(SHEET_NAME);
     if (!sheet) {
       sheet = ss.insertSheet(SHEET_NAME);
@@ -687,7 +715,7 @@ function assertAdmin_(payload) {
 
 function handleGetAdminDashboard_(payload) {
   assertAdmin_(payload);
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const ss = getSpreadsheet_(false);
   const shortlist = getShortlist_();
   const cfg = getConfig_();
 
@@ -812,7 +840,7 @@ function handleAddCandidates_(payload) {
   const list = Array.isArray(payload.candidates) ? payload.candidates : [];
   if (list.length === 0) return { ok: false, error: "No candidates provided." };
 
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const ss = getSpreadsheet_(false);
   let sheet = ss.getSheetByName(CANDIDATES_SHEET_NAME);
   if (!sheet) {
     setupSheet();
@@ -854,7 +882,7 @@ function handleResetCandidate_(payload) {
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
-    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    const ss = getSpreadsheet_(false);
 
     // 1. Remove any submitted rows in Responses matching this email (bottom-up)
     const respSheet = ss.getSheetByName(SHEET_NAME);

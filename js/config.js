@@ -7,7 +7,7 @@
  * or configure dynamically from Admin Portal -> Apps Script Setup.
  */
 window.PORTAL_CONFIG = {
-  GAS_WEB_APP_URL: '',
+  GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbwcpbw16SYPLBAfGYOSA9AvxtrsBF3DrolsY1dYzp7cVOrTLd1stOBchxqCle-CMXOgzg/exec',
   DEFAULT_TITLE: 'Synexa Solutions | Technical, Logical Aptitude & Workplace Mindset Assessment',
   STORAGE_PREFIX: 'synexa_portal_v4_',
 };
