@@ -2,8 +2,8 @@
  * Admin Dashboard:
  * - KPI overview
  * - Candidates & Results table (including Sections A–H breakdown), bulk import, invite emails, CSV export
- * - Question Bank viewer (mirrors 40-question QUESTION_BANK in Code.gs)
- * - Exam Settings & Apps Script Web App connection setup
+ * - Question Bank viewer (mirrors 40-question QUESTION_BANK in api/portal.js)
+ * - Exam Settings
  */
 window.PortalAdmin = (function () {
   let passcode = '';
@@ -58,7 +58,6 @@ window.PortalAdmin = (function () {
       renderCandidatesTable();
       renderQuestionsList();
       populateSettingsForm();
-      populateConnectionTab();
     } catch (err) {
       window.PortalApp.toast(err.message || 'Error refreshing dashboard.', 'error');
     }
@@ -443,47 +442,6 @@ window.PortalAdmin = (function () {
     }
   }
 
-  function populateConnectionTab() {
-    document.getElementById('gas-url-input').value = window.PortalAPI.getGasUrl();
-    const sheetBox = document.getElementById('sheet-link-box');
-    const sheetLink = document.getElementById('open-sheet-link');
-    if (dashboardData && dashboardData.spreadsheetUrl) {
-      sheetLink.href = dashboardData.spreadsheetUrl;
-      sheetBox.classList.remove('hidden');
-    } else {
-      sheetBox.classList.add('hidden');
-    }
-  }
-
-  async function saveAndTestGasUrl() {
-    const url = document.getElementById('gas-url-input').value.trim();
-    const statusBox = document.getElementById('gas-status-box');
-    statusBox.className = 'alert hidden';
-    try {
-      const health = await window.PortalAPI.testConnection(url);
-      window.PortalAPI.setGasUrl(url);
-      statusBox.textContent = `Connected! Exam: "${health.examTitle}".`;
-      statusBox.className = 'alert alert-success';
-      window.PortalApp.updateConnectionBadge();
-      await window.PortalApp.refreshPublicConfig();
-      window.PortalApp.toast('Connected to Google Apps Script! Please sign in again.', 'success');
-      lockAdmin();
-    } catch (err) {
-      statusBox.textContent = `Connection failed: ${err.message}`;
-      statusBox.className = 'alert alert-danger';
-    }
-  }
-
-  function clearGasUrl() {
-    window.PortalAPI.setGasUrl('');
-    document.getElementById('gas-url-input').value = '';
-    document.getElementById('gas-status-box').className = 'alert hidden';
-    window.PortalApp.updateConnectionBadge();
-    window.PortalApp.refreshPublicConfig();
-    window.PortalApp.toast('Switched to Local Demo Mode.', 'warn');
-    lockAdmin();
-  }
-
   function lockAdmin() {
     passcode = '';
     dashboardData = null;
@@ -550,13 +508,6 @@ window.PortalAdmin = (function () {
     document
       .getElementById('settings-form')
       .addEventListener('submit', saveSettingsForm);
-
-    document
-      .getElementById('save-gas-url-btn')
-      .addEventListener('click', saveAndTestGasUrl);
-    document
-      .getElementById('clear-gas-url-btn')
-      .addEventListener('click', clearGasUrl);
   }
 
   return {

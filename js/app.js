@@ -38,26 +38,27 @@ window.PortalApp = (function () {
     }, 3800);
   }
 
-  function updateConnectionBadge() {
+  function setConnectionStatus(online) {
     const badge = document.getElementById('connection-badge');
-    const hint = document.getElementById('demo-hint-box');
-    const isDemo = window.PortalAPI.isDemoMode();
-
-    if (isDemo) {
-      badge.textContent = 'Local Demo Mode';
-      badge.className = 'badge badge-demo';
-      if (hint) hint.classList.remove('hidden');
-    } else {
-      badge.textContent = 'Google Apps Script Live';
+    if (!badge) return;
+    if (online) {
+      badge.textContent = 'Database Live';
       badge.className = 'badge badge-live';
-      if (hint) hint.classList.add('hidden');
+    } else {
+      badge.textContent = 'Database Offline';
+      badge.className = 'badge badge-danger';
     }
   }
 
   async function refreshPublicConfig() {
     try {
       const res = await window.PortalAPI.request('getPublicConfig');
-      if (!res.ok) return;
+      if (!res.ok) {
+        setConnectionStatus(false);
+        toast(res.error || 'Database connection failed.', 'error');
+        return;
+      }
+      setConnectionStatus(true);
       const cfg = res.config || {};
       document.getElementById('brand-title').textContent =
         cfg.examTitle || window.PORTAL_CONFIG.DEFAULT_TITLE;
@@ -72,6 +73,7 @@ window.PortalApp = (function () {
         res.totalMarks ?? '—'
       );
     } catch (err) {
+      setConnectionStatus(false);
       toast('Could not load exam configuration: ' + err.message, 'error');
     }
   }
@@ -121,7 +123,6 @@ window.PortalApp = (function () {
         showView('view-login');
       });
 
-    updateConnectionBadge();
     await refreshPublicConfig();
 
     if (window.location.hash === '#admin') {
@@ -136,7 +137,6 @@ window.PortalApp = (function () {
   return {
     showView,
     toast,
-    updateConnectionBadge,
     refreshPublicConfig,
   };
 })();

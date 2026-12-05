@@ -116,7 +116,7 @@
       <div>
         <div id="brand-title" class="brand-title">Synexa Solutions | Recruitment Assessment</div>
         <div class="brand-subtitle">
-          <span id="connection-badge" class="badge badge-demo">Demo Mode</span>
+          <span id="connection-badge" class="badge badge-live">Database Live</span>
           <span id="candidate-header-info" class="muted hidden"></span>
         </div>
       </div>
@@ -223,14 +223,6 @@
               Verify & Continue
             </button>
           </form>
-
-          <div id="demo-hint-box" class="demo-hint hidden">
-            <strong>Local Demo Mode Active:</strong> All 40 shortlisted candidates and
-            all 40 PDF MCQs (+2.5 correct / &minus;0.5 wrong / 60 mins) are pre-loaded.
-            Test with Email <code>chaitanyakhandagale15@gmail.com</code> and Phone
-            <code>9579952699</code> (or open <em>Admin Portal</em> with passcode
-            <code>synexa-admin-2026</code>).
-          </div>
         </div>
 
         <div class="card info-card">
@@ -434,7 +426,7 @@
         <div class="admin-header-bar">
           <div>
             <h1>Admin Control Center</h1>
-            <p class="muted">Manage shortlisted candidates, MCQ bank, proctoring logs, and Apps Script connection.</p>
+            <p class="muted">Manage shortlisted candidates, MCQ bank, proctoring logs, and exam settings.</p>
           </div>
           <div class="admin-header-actions">
             <button id="admin-refresh-btn" class="btn btn-outline btn-sm" type="button">Refresh Data</button>
@@ -475,7 +467,6 @@
           <button class="tab-btn active" data-tab="candidates" type="button">Candidates & Results</button>
           <button class="tab-btn" data-tab="questions" type="button">Question Bank</button>
           <button class="tab-btn" data-tab="settings" type="button">Exam Settings</button>
-          <button class="tab-btn" data-tab="connection" type="button">Apps Script Setup</button>
         </div>
 
         <!-- TAB: CANDIDATES -->
@@ -523,7 +514,7 @@
             <div class="panel-toolbar">
               <div>
                 <h3 style="margin:0;">MCQ Question Bank (40 Questions • Sections A–H • 100 Marks)</h3>
-                <p class="muted small" style="margin:4px 0 0;">Loaded from <code>QUESTION_BANK</code> in <code>gas/Code.gs</code> (+2.5 correct / &minus;0.5 wrong).</p>
+                <p class="muted small" style="margin:4px 0 0;">Loaded from <code>QUESTION_BANK</code> in <code>api/portal.js</code> (+2.5 correct / &minus;0.5 wrong).</p>
               </div>
             </div>
             <div id="questions-admin-list" class="questions-admin-list"></div>
@@ -578,41 +569,6 @@
                 <button class="btn btn-primary" type="submit">Save Settings</button>
               </div>
             </form>
-          </div>
-        </div>
-
-        <!-- TAB: APPS SCRIPT SETUP -->
-        <div id="tab-connection" class="tab-panel hidden">
-          <div class="card">
-            <h3>Google Apps Script Web App Connection</h3>
-            <p class="muted">
-              Paste your deployed Google Apps Script Web App URL (ending in <code>/exec</code>) to
-              switch from Local Demo Mode to live Google Sheets + MailApp.
-            </p>
-            <div class="form-stack" style="max-width:680px;">
-              <div class="form-group">
-                <label for="gas-url-input">Web App URL</label>
-                <input
-                  id="gas-url-input"
-                  type="url"
-                  placeholder="https://script.google.com/macros/s/.../exec"
-                />
-              </div>
-              <div class="btn-row">
-                <button id="save-gas-url-btn" class="btn btn-primary" type="button">
-                  Save & Test Connection
-                </button>
-                <button id="clear-gas-url-btn" class="btn btn-outline" type="button">
-                  Use Local Demo Mode
-                </button>
-              </div>
-              <div id="gas-status-box" class="alert hidden"></div>
-              <div id="sheet-link-box" class="hidden">
-                <a id="open-sheet-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                  Open Linked Google Sheet
-                </a>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -674,66 +630,6 @@
         <button id="close-add-cands-btn" class="btn btn-outline" type="button">Cancel</button>
         <button id="save-bulk-cands-btn" class="btn btn-primary" type="button">Import Candidates</button>
       </div>
-    </div>
-  </div>
-
-  <!-- MODAL: ADD / EDIT QUESTION -->
-  <div id="question-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-card modal-lg">
-      <h3 id="q-modal-title">Add MCQ Question</h3>
-      <form id="question-form" class="form-stack">
-        <input id="qf-id" type="hidden" />
-        <div class="settings-grid">
-          <div class="form-group">
-            <label for="qf-section">Section</label>
-            <input id="qf-section" type="text" required placeholder="e.g. JavaScript" />
-          </div>
-          <div class="form-group">
-            <label for="qf-marks">Marks</label>
-            <input id="qf-marks" type="number" min="1" max="20" value="1" required />
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="qf-question">Question Text</label>
-          <textarea id="qf-question" rows="3" required></textarea>
-        </div>
-        <div class="settings-grid">
-          <div class="form-group">
-            <label for="qf-a">Option A</label>
-            <input id="qf-a" type="text" required />
-          </div>
-          <div class="form-group">
-            <label for="qf-b">Option B</label>
-            <input id="qf-b" type="text" required />
-          </div>
-          <div class="form-group">
-            <label for="qf-c">Option C</label>
-            <input id="qf-c" type="text" required />
-          </div>
-          <div class="form-group">
-            <label for="qf-d">Option D</label>
-            <input id="qf-d" type="text" required />
-          </div>
-        </div>
-        <div class="settings-grid">
-          <div class="form-group">
-            <label for="qf-correct">Correct Option</label>
-            <select id="qf-correct">
-              <option value="A">Option A</option>
-              <option value="B">Option B</option>
-              <option value="C">Option C</option>
-              <option value="D">Option D</option>
-            </select>
-          </div>
-          <div class="form-group checkbox-row" style="align-self:end;padding-bottom:8px;">
-            <label><input id="qf-active" type="checkbox" checked /> Active in Exam</label>
-          </div>
-        </div>
-        <div class="modal-actions">
-          <button id="close-q-modal-btn" class="btn btn-outline" type="button">Cancel</button>
-          <button class="btn btn-primary" type="submit">Save Question</button>
-        </div>
-      </form>
     </div>
   </div>
 

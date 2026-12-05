@@ -359,7 +359,7 @@ window.PortalExam = (function () {
 
       const emailStatus = res.emailSent
         ? 'Confirmation email sent.'
-        : res.demoEmailNote || 'Submission recorded in Google Sheets.';
+        : res.demoEmailNote || 'Submission recorded in PostgreSQL database.';
 
       document.getElementById('submitted-details').innerHTML = `
         <div><strong>Candidate:</strong> ${escapeHtml(state.candidate.name)} (${escapeHtml(state.candidate.email)})</div>
