@@ -369,27 +369,7 @@ window.PortalExam = (function () {
       `;
 
       const scoreBox = document.getElementById('submitted-score-box');
-      if (res.showScore && res.score !== undefined) {
-        scoreBox.classList.remove('hidden');
-        document.getElementById('res-score').textContent = res.score;
-        document.getElementById('res-total').textContent = res.total;
-        document.getElementById('res-percentage').textContent = `${res.percentage}% (Passing marks: ${state.config?.passMarks || 70})`;
-        const st = document.getElementById('res-status');
-        st.textContent = res.result;
-        st.className = `badge ${res.result === 'PASS' ? 'badge-success' : 'badge-danger'}`;
-
-        document.getElementById('res-counts').textContent =
-          `Correct: ${res.correctCount} (+${res.correctCount * 2.5}) • Wrong: ${res.wrongCount} (−${res.wrongCount * 0.5}) • Unanswered: ${res.unansweredCount} (0)`;
-
-        const secEl = document.getElementById('res-sections');
-        const sec = res.sectionScores || {};
-        secEl.innerHTML = Object.keys(sec)
-          .map(
-            (name) =>
-              `<div class="sec-score-item"><strong>${escapeHtml(name.split('—')[0].trim())}:</strong> ${sec[name]}</div>`
-          )
-          .join('');
-      } else {
+      if (scoreBox) {
         scoreBox.classList.add('hidden');
       }
 

@@ -191,7 +191,7 @@ window.PortalAPI = (function () {
           shuffleOptions: false,
           enforceShortlist: true,
           sendConfirmationEmail: true,
-          showScoreToCandidate: true,
+          showScoreToCandidate: false,
           instructions:
             '40 MCQs across Sections A–H (Total 100 marks, 60 minutes). Marking: +2.5 correct, -0.5 wrong, 0 unanswered. Passing score: 70 marks.',
         },

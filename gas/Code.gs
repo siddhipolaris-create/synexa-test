@@ -319,7 +319,7 @@ function getConfig_() {
     shuffleOptions: (props.getProperty("SHUFFLE_OPTIONS") || "FALSE") === "TRUE",
     enforceShortlist: (props.getProperty("ENFORCE_SHORTLIST") || "TRUE") === "TRUE",
     sendConfirmationEmail: (props.getProperty("SEND_CONFIRM_EMAIL") || "TRUE") === "TRUE",
-    showScoreToCandidate: (props.getProperty("SHOW_SCORE_TO_CANDIDATE") || "TRUE") === "TRUE",
+    showScoreToCandidate: (props.getProperty("SHOW_SCORE_TO_CANDIDATE") || "FALSE") === "TRUE",
     instructions: props.getProperty("INSTRUCTIONS") ||
       "40 MCQs across Sections A–H (Total 100 marks, 60 minutes). Marking: +2.5 correct, -0.5 wrong, 0 unanswered. Passing score: 70 marks."
   };
