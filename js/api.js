@@ -12,6 +12,12 @@ window.PortalAPI = (function () {
   function getGasUrl() {
     const saved = localStorage.getItem(GAS_URL_KEY);
     if (saved !== null) return saved.trim();
+    if (window.PORTAL_CONFIG.USE_DATABASE && typeof window.location === 'object' && window.location.protocol !== 'file:') {
+      const explicit = (window.PORTAL_CONFIG.API_URL || '').trim();
+      if (explicit) return explicit;
+      const p = window.location.pathname || '/';
+      return (p === '/test' || p.startsWith('/test/')) ? '/test/api/portal' : '/api/portal';
+    }
     return (window.PORTAL_CONFIG.GAS_WEB_APP_URL || '').trim();
   }
 
@@ -31,16 +37,19 @@ window.PortalAPI = (function () {
       return DemoBackend.handle(action, payload);
     }
 
+    const isLocalApi = url.startsWith('/');
     const body = JSON.stringify(Object.assign({ action }, payload));
     const response = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      headers: {
+        'Content-Type': isLocalApi ? 'application/json' : 'text/plain;charset=utf-8',
+      },
       body: body,
       redirect: 'follow',
     });
 
     if (!response.ok) {
-      throw new Error(`HTTP ${response.status} from Google Apps Script`);
+      throw new Error(`HTTP ${response.status} from backend`);
     }
 
     const text = await response.text();
@@ -48,7 +57,7 @@ window.PortalAPI = (function () {
       return JSON.parse(text);
     } catch (_) {
       throw new Error(
-        'Invalid JSON returned from Google Apps Script. Ensure deployment has "Who has access: Anyone".'
+        'Invalid JSON returned from backend. Check deployment and DATABASE_URL configuration.'
       );
     }
   }

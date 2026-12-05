@@ -1,0 +1,10 @@
+{
+  "name": "synexa-assessment-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Synexa Solutions Recruitment Assessment Portal with PostgreSQL backend",
+  "dependencies": {
+    "nodemailer": "^6.9.16",
+    "pg": "^8.13.1"
+  }
+}
