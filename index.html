@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Synexa Solutions | Recruitment Assessment Portal</title>
-  <link rel="icon" type="image/png" href="https://www.synexasolutions.in/favicon-96x96.png" />
+  <link rel="icon" type="image/png" href="assets/synexa-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -106,7 +106,7 @@
     <div class="topbar-left">
       <div class="brand-logo-wrap" aria-hidden="true">
         <img
-          src="https://www.synexasolutions.in/favicon-96x96.png"
+          src="assets/synexa-logo.png"
           alt="Synexa Solutions"
           class="brand-logo-img"
           onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');"
@@ -116,7 +116,6 @@
       <div>
         <div id="brand-title" class="brand-title">Synexa Solutions | Recruitment Assessment</div>
         <div class="brand-subtitle">
-          <span id="connection-badge" class="badge badge-live">Database Live</span>
           <span id="candidate-header-info" class="muted hidden"></span>
         </div>
       </div>
@@ -194,7 +193,7 @@
                 id="login-name"
                 type="text"
                 required
-                placeholder="e.g. Chaitanya Bharat Khandagale"
+                placeholder="e.g. Raghav Sharma"
                 autocomplete="name"
               />
             </div>
@@ -228,9 +227,10 @@
         <div class="card info-card">
           <h2>Assessment Guidelines</h2>
           <ul class="checklist">
-            <li>There are <strong>40 MCQs</strong> across Sections A–H (Total Marks: 100, Passing: 70).</li>
+            <li>There are <strong>60 MCQs</strong> across Sections A–J (Total Marks: 150, Passing: 70).</li>
             <li>Marking scheme: <strong>+2.5</strong> for correct, <strong>&minus;0.5</strong> for incorrect, <strong>0</strong> for unanswered.</li>
-            <li>Duration is <strong>60 minutes</strong>; do not switch tabs or exit fullscreen.</li>
+            <li>Duration is <strong>60 minutes</strong> (continuous countdown); answers auto-save locally until submission.</li>
+            <li>Proctored session: stay in <strong>fullscreen</strong>, do not switch tabs or use copy/paste/right-click (max 2 warnings before auto-submit).</li>
             <li>Use <em>Clear Choice</em> if you want to leave a question unanswered and avoid negative marking.</li>
           </ul>
           <div class="meta-box">
@@ -240,11 +240,11 @@
             </div>
             <div>
               <span class="meta-label">Questions</span>
-              <strong id="overview-questions">—</strong>
+              <strong id="overview-questions">60</strong>
             </div>
             <div>
               <span class="meta-label">Total Marks</span>
-              <strong id="overview-marks">—</strong>
+              <strong id="overview-marks">150</strong>
             </div>
           </div>
         </div>
@@ -582,8 +582,6 @@
       </div>
       <div>
         Official Website: <a href="https://www.synexasolutions.in/" target="_blank" rel="noopener noreferrer">https://www.synexasolutions.in/</a>
-        &nbsp;|&nbsp;
-        <a href="mailto:contact@synexasolutions.in">contact@synexasolutions.in</a>
       </div>
     </div>
   </footer>

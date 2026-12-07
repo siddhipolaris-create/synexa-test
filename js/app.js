@@ -38,27 +38,13 @@ window.PortalApp = (function () {
     }, 3800);
   }
 
-  function setConnectionStatus(online) {
-    const badge = document.getElementById('connection-badge');
-    if (!badge) return;
-    if (online) {
-      badge.textContent = 'Database Live';
-      badge.className = 'badge badge-live';
-    } else {
-      badge.textContent = 'Database Offline';
-      badge.className = 'badge badge-danger';
-    }
-  }
-
   async function refreshPublicConfig() {
     try {
       const res = await window.PortalAPI.request('getPublicConfig');
       if (!res.ok) {
-        setConnectionStatus(false);
         toast(res.error || 'Database connection failed.', 'error');
         return;
       }
-      setConnectionStatus(true);
       const cfg = res.config || {};
       document.getElementById('brand-title').textContent =
         cfg.examTitle || window.PORTAL_CONFIG.DEFAULT_TITLE;
@@ -73,7 +59,6 @@ window.PortalApp = (function () {
         res.totalMarks ?? '—'
       );
     } catch (err) {
-      setConnectionStatus(false);
       toast('Could not load exam configuration: ' + err.message, 'error');
     }
   }
